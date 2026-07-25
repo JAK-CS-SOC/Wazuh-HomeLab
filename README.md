@@ -96,3 +96,7 @@ This lab demonstrates how Wazuh can effectively detect brute force attacks by mo
 The addition of email alerting enhances real-time monitoring by notifying administrators immediately when suspicious activity occurs.
 
 Using Hydra allows simulation of real-world attack behavior in a controlled home lab environment, helping improve detection and analysis skills.
+
+---
+**Author:** [Akhil Koundinya Janga]
+**Role:** SOC Analyst
