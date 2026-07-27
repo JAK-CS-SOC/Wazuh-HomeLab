@@ -1,4 +1,4 @@
-# Wazuh Home Lab 🔐
+# Detecting a BruteForce Attack and Blocking the IP Address using Fail2ban at the Endpoint. 🔐
 
 ## 🔍 What is Wazuh?
 
@@ -15,9 +15,9 @@ Wazuh provides key capabilities such as:
 
 ## 🎯 Project Focus
 
-This project focuses on simulating and detecting a **Brute Force attack** using Wazuh.
+This project focuses on simulating,detecting a **Brute Force attack** and blocking the IP address with Fail2ban tool using Wazuh.
 
-The attack is performed using **Hydra** from a Kali Linux machine, targeting an SSH service. The goal is to generate repeated failed login attempts and observe how Wazuh detects and alerts on this activity.
+The attack is performed using **Hydra** from a Kali Linux machine, targeting an SSH service. The goal is to generate repeated failed login attempts and observe how Wazuh detects and alerts on this activity and block's the ip using a tool at the endpoint.
 
 ---
 
@@ -27,8 +27,8 @@ The attack is performed using **Hydra** from a Kali Linux machine, targeting an 
 - **Wazuh Client (Host/Target):** 192.168.64.4
 - **Target User Account:** `labtest`  
 - **Adversary Machine:** Kali Linux (Hydra)  
-- **Target Service:** SSH  
-
+- **Target Service:** SSH
+- **Open-source intrusion prevention tool:** Fail2ban
 ---
 
 ## ⚔️ Attack Overview
@@ -39,7 +39,7 @@ In this lab:
 - Hydra is used to automate login attempts
 - The SSH service logs authentication failures
 - Wazuh monitors these logs and detects suspicious behavior
-- Email alerts are configured to notify when suspicious activity is detected
+- Fail2ban tool block's the IP address .
 
 ---
 
@@ -87,14 +87,31 @@ In this lab:
 * **T1110 – Brute Force**
 * **T1110.001 - Password Guessing**
 
+  ## Incident Response
 
+  ### Containment
+ - Installing the tool using the command **sudo apt install fail2ban**
+ - create a file **sudo nano /etc/fail2ban/jail.local**
+ - where the jail.local file has
+  [sshd]
+enabled = true
+port = ssh
+maxretry = 5
+findtime = 300
+bantime = 180
+- Restart using **sudo systemctl restart fail2ban**
+- jail.local configuration
+  
+  <img width="424" height="763" alt="sshd" src="https://github.com/user-attachments/assets/e98a2ebd-f954-4b1c-9145-98ad9e9dccbe" />
 
+- kali connection refused
+   
+  <img width="631" height="526" alt="ipblocked" src="https://github.com/user-attachments/assets/b0314add-9878-4123-9d89-ce5e7b3c3072" />
+
+  
 ## ✅ Conclusion
 
-This lab demonstrates how Wazuh can effectively detect brute force attacks by monitoring authentication logs and identifying suspicious patterns such as repeated failed login attempts.
-
-The addition of email alerting enhances real-time monitoring by notifying administrators immediately when suspicious activity occurs.
-
+This lab demonstrates how Wazuh can effectively detect brute force attacks by monitoring authentication logs and identifying suspicious patterns such as repeated failed login attempts and blocking the IP address using Fail2ban Tool at the endpoint.
 Using Hydra allows simulation of real-world attack behavior in a controlled home lab environment, helping improve detection and analysis skills.
 
 ---
